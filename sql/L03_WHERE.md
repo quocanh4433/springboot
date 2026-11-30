@@ -127,7 +127,7 @@ WHERE lop IN ('CNTT01', 'CNTT02', 'CNTT03');
 
 
 
-## WHERE - nằm trong khoảng
+## BETWEEN - nằm trong khoảng
 
 ``WHERE a AND b`` cách viết gọn hơn của ``>= a AMD <= b``
 
@@ -145,3 +145,16 @@ SELECT ho_ten, ngay_sinh
 FROM sinh_vien
 WHERE ngay_sinh BETWEEN '2005-1-1' AND '2026-12-31';
 ```
+
+
+
+
+## IS NULL - khi ô còn để trống
+
+```sql
+SELECT diem_tb AS "Điểm TB"
+FROM sinh_vien
+WHERE diem_tb IS NULL
+```
+
+> Tuyệt đối không dùng ``diem_tb == NULL`` hoặc ``diem_tb <> NULL`` nên dùng ``IS NULL`` hoặc ``IS NOT NULL``

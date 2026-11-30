@@ -62,7 +62,7 @@ Kết quả
 
 ### DISTINCT có NULL
 
-Nếu có nhiều dòng NULL thi
+Nếu có nhiều dòng NULL thif xem là 1 dòng riêng biệt
 
 
 ### DISTINCT và COUNT()

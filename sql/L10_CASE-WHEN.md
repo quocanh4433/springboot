@@ -184,3 +184,79 @@ SELECT
 FROM sinh_vien sv
 GROUP BY sv.ma_lhp;
 ```
+
+
+## COALESCE và NULLIF
+
+
+> 1. ``COALESCE:`` trả về giá trị đầu tiên không NULL
+
+
+```sql
+COALESCE(value1, value2, value3, ...)
+```
+
+Ví dụ 1: 
+
+```sql
+SELECT COALESCE(NULL, NULL, 10, 20);
+-- 10
+```
+
+Ví dụ 2: 
+
+```sql
+SELECT COALESCE(NULL, 'Nguyễn Văn An', 'Trần Văn B');
+-- Nguyễn Văn An
+```
+
+Ví dụ 3: Thay NULL bằng giá trị mặc định
+
+```sql
+SELECT COALESCE(email, 'Chưa cập nhật');
+-- Nếu chưa có email thì hiển thị 'Chưa cập nhật'
+```
+
+> 2. ``NULLIF:`` trả về NULL nếu 2 giá trị bằng nhau
+
+```sql
+NULLIF(value1, value2)
+-- value1 == value2    →  NULL
+-- value 1 != value2   →  value1
+```
+
+Ví dụ 1:
+
+```sql
+SELECT NULLIF(10, 20);
+-- 10
+```
+
+Ví dụ 2:
+
+```sql
+SELECT NULLIF('', '');
+-- NULL
+```
+
+Ví dụ 3:
+
+```sql
+SELECT NULLIF(email, '');
+-- Nếu email == '' → NULL
+-- Nếu có email → email
+```
+
+
+## COALESCE và NULLIF kết hợp
+
+```sql
+SELECT COALESCE(NULLIF(email, ''), 'Chưa cập nhật');
+```
+
+| email | NULLIF | COALESCE |
+| --- | --- | --- |
+| an@gmail.com | an@gmail.com | an@gmail.com |
+| ' ' | ' ' == ' ' → NULL | Chưa cập nhật |
+| NULL | NULL <> ' ' → NULL | Chưa cập nhật | 
+

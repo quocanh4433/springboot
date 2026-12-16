@@ -54,3 +54,34 @@ Giữ phần RIÊNG của TableA, kết quả:
 | lop | so_luong |
 | --- | -------- |
 | CNNT | 4 |
+
+
+## THỰC HÀNH ĐỌC CÂU QUERY
+
+
+```sql
+SELECT 
+    s.ho_ten, 
+    s.lop, 
+    s.diem_tb
+FROM sinh_vien s
+JOIN (
+    SELECT 
+        lop, 
+        AVG(diem_tb) AS diem_tb_lop -- ← mắt bạn phải nhảy vào đây trước
+    FROM sinh_vien
+    GROUP BY lop
+) t ON s.lop = t.lop
+WHERE s.diem_tb > t.diem_tb_lopb;
+```
+
+1. Nhìn vào Subquery trước
+
+    - Gom nhóm học sinh theo lớp
+    - Sau đó, tính điểm trung bình theo lớp (diem_tb_lop)
+
+2. Nối bảng vừa tạo với bảng sinh_vien theo lớp 
+
+3. Lọc ra sinh viên có điểm trung bình >= diem_tb_lop
+
+

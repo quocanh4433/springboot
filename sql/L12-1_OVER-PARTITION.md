@@ -89,3 +89,57 @@ FROM sinh_vien;
 
 -- Sau đó, hiển thị kết quả trên từng dòng sinh viên
 ```
+
+## BẪY ORDER() và OVER(ORDER...)
+
+```sql
+-- 1. OVER() không ORDER
+SELECT 
+    ho_ten, 
+    hoc_phi,
+    SUM(hoc_phi) OVER() AS tong
+FROM sinh_vien;
+
+
+-- 2. OVER() có ORDER
+SELECT 
+    ho_ten, 
+    hoc_phi,
+    SUM(hoc_phi) OVER(ORDER BY ma_sv) AS tong
+FROM sinh_vien;s
+```
+
+Giả sử có bảng
+
+| ma_sv | ho_ten | hoc_phi     | 
+| ------ | ------ | ------- | 
+| SV001 | Nguyễn Văn An   | 3000 | 
+| SV002 | Trịnh Gia Huy   | 4000 | 
+| SV003 | Vũ Minh Đức     | 1000 |
+
+
+**Kết quả 1: OVER() không ORDER**
+
+| ho_ten | hoc_phi | tong   |
+| ------ | ------ | ------- | 
+| Nguyễn Văn An   | 3000 | 8000 |
+| Trịnh Gia Huy   | 4000 | 8000 |
+| Vũ Minh Đức     | 1000 | 8000 |
+
+Cột ``tong`` là học phí của toàn trường
+
+
+**Kết quả 2: OVER() có ORDER**
+
+| ho_ten | hoc_phi | tong   |
+| ------ | ------ | ------- | 
+| Nguyễn Văn An   | 3000 | 3000 |
+| Trịnh Gia Huy   | 4000 | 7000 |
+| Vũ Minh Đức     | 1000 | 8000 |
+
+Cột ``tong`` là học phí cộng dồn
+
+> **Nó giúp trả lời câu hỏi đến sinh viên này thì thu được bao nhiêu ?** 
+>
+>
+>Vì khi thực hiện ``ORDER`` trong ``OVER()`` PostgreSQL hiểu là bạn muốn thực hiện phép cộng trong cửa sổ từ đầu bản đến cuối bảng nên có phép cộng dồn

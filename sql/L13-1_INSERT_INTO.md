@@ -1,6 +1,20 @@
 ## INSERT INTO - thêm hàng
 
 ```sql
+-- ① THÊM NHIỀU HÀNG BẰNG MỘT LỆNH ────────────────────────────────────
+INSERT INTO 
+    <bảng> 
+    (<cột 1>, <cột 2>) 
+VALUES
+    ('hàng một', 1),
+    ('hàng hai', 2); -- nhanh hơn nhiều lệnh rời, và cả cụm cùng vào
+    
+-- ⚠ cột và giá trị bắt cặp theo VỊ TRÍ, không theo tên. Đảo hai giá trị
+-- CÙNG KIỂU cho nhau thì không ai báo lỗi, dữ liệu chỉ lặng lẽ sai chỗ.
+```
+
+
+```sql
 INSERT INTO 
     sinh_vien 
     (ma_sv, ho_ten, lop)

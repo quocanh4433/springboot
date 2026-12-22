@@ -13,13 +13,32 @@ BEGIN;
 -- SQL 2
 -- SQL 3
 
+-- Nếu có câu lệnh thất bại
+ROLLBACK;
 
 -- Nếu tất cả câu lệnh thành công
 COMMIT;
 
+```
 
--- Nếu có câu lệnh thất bại
-ROLLBACK;
+Ví dụ:
+
+```sql
+BEGIN;
+    UPDATE accounts 
+    SET balance = balance - 100.00 
+    WHERE name = 'Alice';
+    SAVEPOINT my_savepoint;
+
+    UPDATE accounts SET balance = balance + 100.00
+    WHERE name = 'Bob';
+
+    ROLLBACK TO my_savepoint; -- oops ... forget that and use Wally's account
+    
+    UPDATE accounts 
+    SET balance = balance + 100.00
+    WHERE name = 'Wally';
+COMMIT;
 ```
 
 

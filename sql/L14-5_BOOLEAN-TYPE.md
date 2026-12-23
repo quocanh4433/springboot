@@ -1,6 +1,6 @@
-## BOOLEAN - 1 Byte (8 Bit)
+## BOOLEAN - 1 Byte (8 Bit) - 🟢 `Quan trọng`
 
-Giá trị ``TRUE``, ``FALSE`` và ``NULL``
+Giá trị ``TRUE``, ``FALSE`` và ``NULL``  
 
 ```sql
 CREATE TABLE user (

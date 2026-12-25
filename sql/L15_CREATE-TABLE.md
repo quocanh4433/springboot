@@ -77,3 +77,5 @@ Giải thích
     - INTEGER	Kiểu dữ liệu số nguyên 32-bit (4 bytes)
     - GENERATED ALWAYS AS IDENTITY	PostgreSQL tự động sinh giá trị
     - PRIMARY KEY	Đặt cột này làm khóa chính
+
+

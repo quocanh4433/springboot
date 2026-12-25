@@ -39,6 +39,8 @@ CREATE TABLE diem (
 );
 ```
 
+Giải thích
+
 - ``PRIMARY KEY (ma_sv, ma_lhp)`` mỗi sinh sv chỉ có 1 bản điểm cho 1 lớp học phần 
 
 - ``FOREIGN KEY (ma_sv) REFERENCES sinh_vien(ma_sv): `` ma_sv tham chiều từ bảng sinh_vien
@@ -51,3 +53,27 @@ CREATE TABLE diem (
 > - Sử dụng Colum Level cho cột đơn giản
 >
 > - Sử dụng Table Level cho kết nối các cột phức tạp
+
+
+## KHÓA CHÍNH TỰ TĂNG
+
+```sql
+-- ③ KHÓA CHÍNH TỰ TĂNG - khỏi nghĩ mã mới mỗi lần thêm hàng ──────────
+CREATE TABLE ghi_chu (
+    id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    noi_dung    TEXT NOT NULL,
+    tao_luc     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+-- SERIAL là cách viết cũ, ngắn hơn, vẫn chạy: id SERIAL PRIMARY KEY
+-- Cả hai tự sinh 1, 2, 3… và bạn KHÔNG liệt kê cột đó trong INSERT:
+-- INSERT INTO ghi_chu (noi_dung) VALUES ('dòng đầu') RETURNING id;
+```
+
+Giải thích
+
+- ``id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY``
+
+    - id	Tên cột
+    - INTEGER	Kiểu dữ liệu số nguyên 32-bit (4 bytes)
+    - GENERATED ALWAYS AS IDENTITY	PostgreSQL tự động sinh giá trị
+    - PRIMARY KEY	Đặt cột này làm khóa chính

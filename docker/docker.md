@@ -1,3 +1,6 @@
+
+[VIDEO EXPLAIN DOCKER](https://www.youtube.com/watch?v=Xtu2lv2956I)
+
 ## Docker = Isolated Process
 ![Docker](./imgs/img_docker_01.png)
 

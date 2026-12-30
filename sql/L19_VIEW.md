@@ -2,6 +2,8 @@
 
 ```sql
 CREATE VIEW <tên> AS <câu select>
+-- Hoặc
+CREATE OR REPLACE VIEW <tên> AS <câu select>
 ```
 
 ví dụ: 
@@ -19,7 +21,7 @@ JOIN mon_hoc m ON d.ma_mon = m.ma_mon
 
 -- Sau này nếu cần sử dụng tiếp phần query này
 
-SELECT * FROM v_bang_diem vdb ORDER BY ho_ten
+SELECT * FROM v_bang_diem ORDER BY ho_ten
 ```
 
 
@@ -27,7 +29,39 @@ SELECT * FROM v_bang_diem vdb ORDER BY ho_ten
 
 - `CTE` là `WITH <tên> AS ( <câu select> );`  tạo bảng tạm thời chỉ tồn tại trong một câu quẻy
 
--  `VIEW` chỉ lưu câu truy vấn không lưu kết quả. `VIEW` không làm ứng dụng nhanh hơn do bao nhiêu lần tương ứng với bấy nhiêu lần truy vấn
+-  `VIEW` chỉ lưu câu truy vấn không lưu kết quả. 
+
+> `VIEW` không làm ứng dụng nhanh hơn do bao nhiêu lần tương ứng với bấy nhiêu lần truy vấn
+
+## WITH CHECK OPTION
+
+TRÁNH thực hiện `UPDATE`, `INSERT`, `DELETE` thông qua `VIEW`
+
+```sql
+CREATE VIEW v_nhan_vien_it AS
+SELECT *
+FROM nhan_vien
+WHERE phong_ban = 'IT';
+WITH CHECK OPTION -- Thêm khi CREATE VIEW
+```
+
+Sau đó bạn thực hiện `INSERT` hoặc `UPDATE`
+
+```sql
+INSERT INTO v_nhan_vien_it
+VALUES (4, 'Dung', 'HR', 2500);
+
+-- Hoặc
+
+UPDATE v_nhan_vien_it
+SET phong_ban = 'HR'
+WHERE id = 1;
+```
+
+Thì bảng gốc không bị thay đổi
+
+
+
 
 
 ## LỆNH THUỘC VIEW

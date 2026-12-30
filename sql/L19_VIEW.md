@@ -60,10 +60,6 @@ WHERE id = 1;
 
 Thì bảng gốc không bị thay đổi
 
-
-
-
-
 ## LỆNH THUỘC VIEW
 
 ### ① Sửa định nghĩa mà KHÔNG cần xóa đi tạo lại:
@@ -96,7 +92,7 @@ DROP VIEW v_bang_diem CASCADE;
 ```
 
 
-## BẪY VIEW SELECT *
+## BẪY THÊM CỘT TRONG VIEW
 
 
 ```sql
@@ -110,12 +106,96 @@ SELECT * FROM mon_hoc
 ALTER TABLE mon_hoc
 ADD COLUMN mo_ta VARCHAR(200);
 
--- Nhưng VIEW v vẫn 2 cột 
+-- Nhưng VIEW vẫn 2 cột 
 
 -- Vì VIEW xác định ngay tại thời điểm chạy
 
 -- Lúc này cần chạy lại query hoặc cập nhật thêm cột
 ```
+
+## BẪY THAY ĐỔI DATA TRONG VIEW
+
+Bẫy ở trên là `VIEW` không xuất hiện cột mới dù trước đó đã thêm cột
+
+Lần này `INSERT`, `UPDATE`, `DELETE` data có trong `VIEW`
+
+```sql
+-- VIEW
+CREATE VIEW v_bang_diem AS
+SELECT s.ma_sv, s.ho_ten, s.lop, s.diem_tb,
+       m.ten_mon, l.hoc_ky, l.giang_vien, d.diem
+FROM   diem d
+JOIN   sinh_vien s    ON s.ma_sv  = d.ma_sv
+JOIN   lop_hoc_phan l ON l.ma_lhp = d.ma_lhp
+JOIN   mon_hoc m      ON m.ma_mon = l.ma_mon;
+
+
+-- UPDATE
+UPDATE diem SET diem = 10.0
+WHERE  ma_sv = 'SV001' AND ma_lhp = 'LHP01';
+
+SELECT ma_sv, ho_ten, ten_mon, diem
+FROM   v_bang_diem
+WHERE  ma_sv = 'SV001'
+ORDER  BY ten_mon;
+
+
+-- KẾT QUẢ: 
+-- SV001 | Nguyễn Văn An | Cơ sở dữ liệu |10.0
+```
+
+Số lượng cột không đổi nhưng data có thể thay đổi
+
+Vì
+
+> `Cấu trúc VIEW (Schema):` Danh sách cột được xác định tại thời điểm tạo VIEW.
+>
+> `Dữ liệu VIEW (Data)`: Được truy vấn từ bảng gốc tại thời điểm SELECT.
+
+## Quy trình đúng khi phải đổi kiểu một cột đang có VIEW bám vào
+
+```sql
+-- ① LƯU LẠI định nghĩa hiện tại của mọi VIEW đang bám vào bảng.
+-- Chép kết quả ra một file trước khi làm bất cứ điều gì khác:
+-- definition: Câu lệnh SELECT dùng để định nghĩa VIEW.
+SELECT viewname, definition
+FROM pg_views
+WHERE schemaname = current_schema();
+
+
+-- ② Xóa những VIEW đang cản đường:
+-- Nếu một VIEW khác đang sử dụng v_bang_diem, PostgreSQL có thể không cho xóa.
+-- Không nên tùy tiện dùng: DROP VIEW v_bang_diem CASCADE;. Vì CASCADE có thể xóa luôn những VIEW khác phụ thuộc vào nó.
+DROP VIEW v_bang_diem;
+
+
+-- ③ Giờ mới đổi được kiểu:
+ALTER TABLE sinh_vien ALTER COLUMN diem_tb TYPE NUMERIC(4,2);
+
+
+-- ④ Dựng lại VIEW từ định nghĩa đã lưu ở bước ①:
+CREATE VIEW v_bang_diem AS
+SELECT ... ;
+
+
+-- Muốn xem định nghĩa của đúng MỘT view thì dùng:
+-- pg_get_viewdef()	Hàm hệ thống lấy định nghĩa của VIEW
+-- ::regclass	Ép kiểu chuỗi tên đối tượng sang kiểu regclass
+-- true	Yêu cầu định dạng kết quả dễ đọc hơn (pretty-print)
+SELECT pg_get_viewdef('v_bang_diem'::regclass, true);
+```
+
+>Danh sách kiểm tra trước khi sửa một bảng đang chạy:
+>
+>① Sao lưu. Không phải nghi thức cho có, DROP COLUMN không có nút hoàn tác nào khác.
+>
+>② Xem ai đang phụ thuộc. Cứ thử chạy câu DROP hoặc ALTER TYPE và đọc dòng DETAIL: Database sẽ liệt kê giúp bạn.
+>
+>③ Chạy thử trên bản sao của database, không phải trên bản thật.
+>
+>④ Bọc trong transaction khi chạy thật: BEGIN → lệnh → kiểm tra → COMMIT (hoặc ROLLBACK nếu thấy sai).
+>
+>⑤ Không bao giờ gõ CASCADE theo phản xạ chỉ vì database vừa gợi ý nó trong dòng HINT. Dòng HINT đó nói cho bạn biết có cách, chứ không nói rằng nên làm.
 
 
 

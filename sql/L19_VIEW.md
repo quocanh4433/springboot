@@ -27,7 +27,7 @@ SELECT * FROM v_bang_diem ORDER BY ho_ten
 
 ## VIEW và CTE 
 
-- `CTE` là `WITH <tên> AS ( <câu select> );`  tạo bảng tạm thời chỉ tồn tại trong một câu quẻy
+- `CTE` là `WITH <tên> AS ( <câu select> );`  tạo bảng tạm thời chỉ tồn tại trong một câu query
 
 -  `VIEW` chỉ lưu câu truy vấn không lưu kết quả. 
 
